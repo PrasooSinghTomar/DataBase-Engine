@@ -1,6 +1,9 @@
 #pragma once // A preprocessor directive in C and C++ that ensures a header file is included only once during a single compilation
 #include <iostream>
 #include <cstring>
+#include <cassert>
+#include <iomanip>
+
 using namespace std;
 
 enum class FieldType
@@ -51,4 +54,6 @@ public:
     bool get_value_bool();
     string get_value_string();
     double get_value_double();
+
+    void print_field();
 };

@@ -106,9 +106,30 @@ string field::get_value_string()
     return string{this->VALUE_STRING};
 }
 
+void field::print_field()
+{
+    switch (this->field_type)
+    {
+    case FieldType::TYPE_INT:
+        cout << left << setw(15) << this->VALUE_INT;
+        break;
+    case FieldType::TYPE_BOOL:
+        cout << left << setw(15) << this->VALUE_BOOL;
+        break;
+    case FieldType::TYPE_DOUBLE:
+        cout << left << setw(15) << this->VALUE_DOUBLE;
+        break;
+    case FieldType::TYPE_STRING:
+        cout << left << setw(15) << this->VALUE_STRING;
+        break;
+    default:
+        break;
+    }
+}
+
 int main()
 {
-
+    cout << "\nTesting Field int" << endl;
     {
         FieldType type = FieldType::TYPE_INT;
         int value_int = 9;
@@ -117,5 +138,43 @@ int main()
 
         cout << "f Size: " << f.get_field_size() << endl;
         cout << "f val: " << f.get_value_int() << endl;
+
+        assert(value_int == f.get_value_int());
+        assert(sizeof(value_int) == f.get_field_size());
+
+        f.print_field();
+        cout << endl;
+    }
+    cout << "\nTesting Field double" << endl;
+    {
+        FieldType type = FieldType::TYPE_DOUBLE;
+        double value_double = 9.1234;
+
+        field f(type, value_double);
+
+        cout << "f Size: " << f.get_field_size() << endl;
+        cout << "f val: " << f.get_value_double() << endl;
+
+        assert(value_double == f.get_value_double());
+        assert(sizeof(value_double) == f.get_field_size());
+
+        f.print_field();
+        cout << endl;
+    }
+    cout << "\nTesting Field String" << endl;
+    {
+        FieldType type = FieldType::TYPE_STRING;
+        const char *value_string = "ELFEEL";
+
+        field f(type, value_string);
+
+        cout << "f Size: " << f.get_field_size() << endl;
+        cout << "f val: " << f.get_value_string() << endl;
+
+        assert(value_string == f.get_value_string());
+        assert(strlen(value_string) == f.get_field_size());
+
+        f.print_field();
+        cout << endl;
     }
 }
