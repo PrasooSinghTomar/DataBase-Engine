@@ -108,6 +108,7 @@ string field::get_value_string()
 
 void field::print_field()
 {
+    // 10      |true   |
     switch (this->field_type)
     {
     case FieldType::TYPE_INT:
@@ -125,8 +126,11 @@ void field::print_field()
     default:
         break;
     }
+
+    cout << "|";
 }
 
+/*
 int main()
 {
     cout << "\nTesting Field int" << endl;
@@ -178,3 +182,4 @@ int main()
         cout << endl;
     }
 }
+*/
