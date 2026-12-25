@@ -58,4 +58,7 @@ public:
     double get_value_double();
 
     void print_field();
+
+    void serialized_field(char *buffer);
+    void deserialized_field(char *buffer);
 };

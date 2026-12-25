@@ -34,8 +34,33 @@ void Tuple::print_tuple(){
 
     cout << endl << "------------------" << endl;
 }
+
 void Tuple::mark_as_deleted(){
     this->is_deleted = true;
+}
+
+/*  // Tuple is just a vector of fields
+    vector<field> Fields;
+
+    // Meta data
+    bool is_deleted;
+    int size;
+*/
+void Tuple::serialized_tuple(char* buffer){
+    int offset(0);
+    
+    //serialize is_deleted
+    memcpy(buffer+offset, &this->is_deleted, sizeof(is_deleted));
+    offset += sizeof(is_deleted);
+
+    //serialize size
+    memcpy(buffer+offset, &this->size, sizeof(size));
+    offset += sizeof(size);
+
+    //serialize Fields
+    for(auto& f : Fields){
+        f.serialized_field(buffer+offset);
+    }
 }
 
 int main()

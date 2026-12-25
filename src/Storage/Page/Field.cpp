@@ -43,6 +43,7 @@ field::field(FieldType type)
 
     this->field_type = type;
     this->is_null = true;
+    this->size = 0;
 
     this->VALUE_BOOL = false;
     this->VALUE_INT = 0;
@@ -131,54 +132,180 @@ void field::print_field()
 }
 
 /*
+    FieldType field_type;
+    // Field value :
+    union
+    {
+        int VALUE_INT;
+        bool VALUE_BOOL;
+        double VALUE_DOUBLE;
+        const char *VALUE_STRING;
+    };
+    // Meta data :
+    bool is_null; // just a flag for NULL
+
+    // Size of the field
+    int size;
+*/
+
+// [type, is_null, size, value].
+void field::serialized_field(char *buffer)
+{
+    int offset(1);
+
+    // Save is_null
+    memcpy(buffer + offset, &this->is_null, sizeof(this->is_null));
+    offset += sizeof(this->is_null);
+
+    // Save size
+    memcpy(buffer + offset, &this->size, sizeof(this->size));
+    offset += sizeof(this->size);
+
+    // Save the value
+    switch (this->field_type)
+    {
+    case FieldType::TYPE_INT:
+        buffer[0] = 'I';
+        memcpy(buffer + offset, &this->VALUE_INT, sizeof(this->VALUE_INT));
+        offset += sizeof(this->VALUE_INT);
+        break;
+
+    case FieldType::TYPE_BOOL:
+        buffer[0] = 'B';
+        memcpy(buffer + offset, &this->VALUE_BOOL, sizeof(this->VALUE_BOOL));
+        offset += sizeof(this->VALUE_BOOL);
+        break;
+
+    case FieldType::TYPE_DOUBLE:
+        buffer[0] = 'D';
+        memcpy(buffer + offset, &this->VALUE_DOUBLE, sizeof(this->VALUE_DOUBLE));
+        offset += sizeof(this->VALUE_DOUBLE);
+        break;
+
+    case FieldType::TYPE_STRING:
+        buffer[0] = 'S';
+        memcpy(buffer + offset, this->VALUE_STRING, size);
+        buffer[offset + size] = '\0';
+        offset += size;
+        break;
+
+    default:
+        break;
+    }
+}
+
+void field::deserialized_field(char *buffer)
+{
+
+    // fetch the type
+    char type = buffer[0];
+    int offset(1);
+
+    // load is_null
+    memcpy(&this->is_null, buffer + offset, sizeof(this->is_null));
+    offset += sizeof(this->is_null);
+
+    // load size
+    memcpy(&this->size, buffer + offset, sizeof(this->size));
+    offset += sizeof(this->size);
+
+    // load the values
+    //['I', 'B', 'S', 'D']
+    switch (type)
+    {
+    case 'I':
+        this->field_type = FieldType::TYPE_INT;
+        memcpy(&this->VALUE_INT, buffer + offset, sizeof(this->VALUE_INT));
+        break;
+
+    case 'B':
+        this->field_type = FieldType::TYPE_BOOL;
+        memcpy(&this->VALUE_BOOL, buffer + offset, sizeof(this->VALUE_BOOL));
+        break;
+
+    case 'D':
+        this->field_type = FieldType::TYPE_DOUBLE;
+        memcpy(&this->VALUE_DOUBLE, buffer + offset, sizeof(this->VALUE_DOUBLE));
+        break;
+
+    case 'S':
+    {
+        this->field_type = FieldType::TYPE_STRING;
+        char *str = new char[size + 1];
+        memcpy(str, buffer + offset, size);
+        str[size] = '\0';
+        this->VALUE_STRING = str;
+        break;
+    }
+
+    default:
+        break;
+    }
+}
+
+/*
 int main()
 {
-    cout << "\nTesting Field int" << endl;
+    cout << "testing field int" << endl;
     {
-        FieldType type = FieldType::TYPE_INT;
-        int value_int = 9;
+        field f(FieldType::TYPE_INT, 9);
 
-        field f(type, value_int);
-
-        cout << "f Size: " << f.get_field_size() << endl;
-        cout << "f val: " << f.get_value_int() << endl;
-
-        assert(value_int == f.get_value_int());
-        assert(sizeof(value_int) == f.get_field_size());
+        cout << "field size : " << f.get_field_size() << endl;
+        cout << "field value : " << f.get_value_int() << endl;
 
         f.print_field();
         cout << endl;
+        cout << "serialization testing" << endl;
+
+        char buffer[100];
+        f.serialized_field(buffer);
+
+        field new_field(FieldType::TYPE_INT);
+        new_field.deserialized_field(buffer);
+
+        new_field.print_field();
+        cout << endl;
     }
-    cout << "\nTesting Field double" << endl;
+
+    cout << "testing field double" << endl;
     {
-        FieldType type = FieldType::TYPE_DOUBLE;
-        double value_double = 9.1234;
+        field f(FieldType::TYPE_DOUBLE, 9.1234);
 
-        field f(type, value_double);
-
-        cout << "f Size: " << f.get_field_size() << endl;
-        cout << "f val: " << f.get_value_double() << endl;
-
-        assert(value_double == f.get_value_double());
-        assert(sizeof(value_double) == f.get_field_size());
+        cout << "field size : " << f.get_field_size() << endl;
+        cout << "field value : " << f.get_value_double() << endl;
 
         f.print_field();
         cout << endl;
+        cout << "serialization testing" << endl;
+
+        char buffer[100];
+        f.serialized_field(buffer);
+
+        field new_field(FieldType::TYPE_INT);
+        new_field.deserialized_field(buffer);
+
+        new_field.print_field();
+        cout << endl;
     }
-    cout << "\nTesting Field String" << endl;
+
+    cout << "testing field string" << endl;
     {
-        FieldType type = FieldType::TYPE_STRING;
-        const char *value_string = "ELFEEL";
+        field f(FieldType::TYPE_STRING, "ELFEEL");
 
-        field f(type, value_string);
-
-        cout << "f Size: " << f.get_field_size() << endl;
-        cout << "f val: " << f.get_value_string() << endl;
-
-        assert(value_string == f.get_value_string());
-        assert(strlen(value_string) == f.get_field_size());
+        cout << "field size : " << f.get_field_size() << endl;
+        cout << "field value : " << f.get_value_string() << endl;
 
         f.print_field();
+        cout << endl;
+        cout << "serialization testing" << endl;
+
+        char buffer[100];
+        f.serialized_field(buffer);
+
+        field new_field(FieldType::TYPE_INT);
+        new_field.deserialized_field(buffer);
+
+        new_field.print_field();
         cout << endl;
     }
 }
