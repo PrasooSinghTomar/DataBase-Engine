@@ -11,7 +11,7 @@ The engine provides a complete pipeline from SQL statements to persistent data s
 The goal of this project is to explore and implement the internal mechanisms behind database systems such as PostgreSQL and MySQL, focusing on how modern relational database engines process queries, manage memory and disk, maintain consistency, and recover from failures.
 
 
-## 🏗️ Engine Architecture
+## Engine Architecture
 
 ```mermaid
 flowchart TD
@@ -71,7 +71,7 @@ flowchart TD
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -114,7 +114,7 @@ flowchart TD
 
 ---
 
-## ✨ Features
+## Features
 
 ### SQL Support (end-to-end)
 - **SELECT** with column projection
@@ -162,7 +162,7 @@ flowchart TD
 
 ---
 
-## 🔧 Core Components
+## Core Components
 
 ### Compilation Pipeline
 
@@ -210,7 +210,7 @@ flowchart TD
 
 ---
 
-## 📐 Project Structure
+## Project Structure
 
 ```
 Database_Engine/
@@ -309,7 +309,7 @@ Database_Engine/
 
 ---
 
-## 🔄 Transaction Lifecycle & Recovery
+## Transaction Lifecycle & Recovery
 
 ### Transaction States
 ```
@@ -348,13 +348,13 @@ Every transaction operation is logged **before** execution:
 ```
 
 **Example:**
-- Transaction 1 (COMMITTED): Changes replayed ✅
-- Transaction 2 (UNCOMMITTED): Changes rolled back ✅
-- Database restored to last consistent state ✅
+- Transaction 1 (COMMITTED): Changes replayed 
+- Transaction 2 (UNCOMMITTED): Changes rolled back 
+- Database restored to last consistent state 
 
 ---
 
-## 📊 Performance
+## Performance
 
 ### Join Algorithm Benchmarks
 
@@ -368,13 +368,13 @@ Every transaction operation is logged **before** execution:
 | Hash Join | **22 sec** | Minimal |
 | Indexed NLJ | 46 sec | Index build overhead |
 | Sort-Merge | 78 sec | Sorting phases |
-| Nested Loop | ⚠️ Infeasible | Too many comparisons |
+| Nested Loop | Infeasible | Too many comparisons |
 
 [Link to Detailed Benchmarks]
 
 ---
 
-## 🏛️ Design Principles
+## Design Principles
 
 ### 1. **Separation of Concerns**
 - **Frontend** (Parser) ← Syntactic analysis
@@ -406,7 +406,7 @@ Mirrors real DBMS internals:
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Language:** C++17
 - **Build System:** CMake
@@ -415,7 +415,7 @@ Mirrors real DBMS internals:
 
 ---
 
-## 🔮 Future Roadmap
+## Future Roadmap
 
 ### Phase 2: Query Optimization
 - [ ] Cost-based query planner (Selinger algorithm)
@@ -440,9 +440,3 @@ Mirrors real DBMS internals:
 - [ ] Network-based replication
 
 ---
-
-<div align="center">
-
-**Built with ☕ and 💻 from Egypt**
-
-</div>
