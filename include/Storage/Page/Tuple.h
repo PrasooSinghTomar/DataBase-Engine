@@ -1,30 +1,34 @@
-#pragma once
+#pragma once 
 
-#include "Field.h"
-#include <vector>
 
-class Tuple
-{
+#include"field.h"
+
+#include<vector>
+
+class Tuple{
+
 private:
-    // Tuple is just a vector of fields
-    vector<field> Fields;
+    // tuple is just a vector of fields
+    vector<Field>fields;
 
-    // Meta data
+    //meta data : 
     bool is_deleted;
     int size;
 
 public:
-    // constructor
-    Tuple(vector<field> Fields);
 
-    // getters
+    Tuple(vector<Field>fields);
+
+
+    //gettes :
     bool get_is_deleted();
-    int get_tuple_size();
-    vector<field> get_Tuple_field();
+    int get_tuple_size(); 
+    vector<Field> get_tuple_fields();
 
     void print_tuple();
 
     void mark_as_deleted();
-
-    void serialized_tuple(char *buffer);
+    
+    void serialize_tuple(char* buffer);
+    void deserialize_tuple(char* buffer);
 };
