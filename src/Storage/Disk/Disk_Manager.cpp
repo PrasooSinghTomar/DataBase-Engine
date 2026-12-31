@@ -134,6 +134,7 @@ size_t DiskManager::allocate_page()
     // Create a new page with this Page id
     int page_id = this->pages_dir.size() + 1;
     Page *new_page = new Page(page_id);
+    cout << page_id << endl;
 
     // Then write it on the disk
     size_t offset = page_id * PAGE_SIZE;
@@ -142,7 +143,7 @@ size_t DiskManager::allocate_page()
     DB_file.write(new_page->getData(), PAGE_SIZE);
     DB_file.flush();
 
-    // pages_dir[page_id] = offset;
+    pages_dir[page_id] = offset;
 
     delete new_page;
 
@@ -280,6 +281,7 @@ void DiskManager::load_dm()
     }
 }
 
+/*
 int main()
 {
     // Test file Creation
@@ -358,3 +360,4 @@ int main()
         }
     }
 }
+*/
